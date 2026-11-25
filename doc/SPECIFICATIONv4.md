@@ -234,9 +234,16 @@ Un ancien plan du laboratoire à racine `<PlateExperiment>` et avec une section 
 
 Les `.hts` enregistrés contiennent les positions remplies. L’écriture préserve les sections `ContextualData` existantes selon 40.10.65 et utilise un remplacement atomique du fichier cible. Le transfert du plan à la machine reste du ressort de l’application de pilotage.
 
-## Points ouverts des versions antérieures
+## Questions ouvertes pour Pipeting Solutions et le laboratoire
 
-Les questions de la V2 sur le volume mort, les éventuelles limites de caractères du pilotage et la charte graphique restent ouvertes. Les quantités à préparer correspondent aux volumes de dépôt et la limite actuelle des noms s’applique.
+1. **Changement de machine après création** — Faut-il pouvoir passer, par exemple, d’une PIPETOR 6 à une PIPETOR 9 en conservant les réactifs et les volumes ? Si la nouvelle machine a moins d’emplacements, que doit faire l’éditeur des réactifs déjà utilisés qui ne peuvent pas être déplacés vers un emplacement libre ?
+2. **Réactifs au premier lancement** — Souhaitez-vous que les emplacements soient vides au premier lancement, ou faut-il livrer une configuration initiale de réactifs pour chaque modèle de machine ?
+3. **Volume mort** — Faut-il ajouter le liquide qui reste au fond du bécher à la quantité de réactif à préparer ? Si oui, quelle valeur faut-il appliquer selon la machine et le type de bécher ?
+4. **Compatibilité `.hts`** — Pouvez-vous nous transmettre des exemples de fichiers que le logiciel de pilotage ouvre déjà pour une plaque rectangulaire, un nid d’abeilles et un rotor, ainsi qu’un ancien plan du laboratoire à réenregistrer ?
+5. **Utilisation entièrement au clavier** — La création d’un plan, la configuration des réactifs, la saisie des volumes et l’enregistrement doivent-ils pouvoir se faire sans souris ? Si oui, quel parcours faut-il vérifier lors de la recette ?
+6. **Utilisation sans clavier physique** — Ces mêmes opérations doivent-elles pouvoir se faire uniquement à la souris ou au toucher ? Si oui, un clavier à l’écran convient-il pour les volumes, les noms de réactifs et les champs de traçabilité ?
+7. **Noms de réactifs** — Le logiciel de pilotage impose-t-il une longueur maximale ou des restrictions sur les caractères, notamment les accents et les symboles ?
+8. **Charte graphique** — Y a-t-il des règles visuelles à respecter pour l’interface ou les fiches imprimées ?
 
 ## Recette V4
 
