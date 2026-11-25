@@ -1,0 +1,58 @@
+<Window x:Class="PlateEditor.RecapWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Récapitulatif des puits remplis" Width="940" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Language="fr-CH"
+        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}" FontSize="13">
+  <Window.Resources>
+    <Style x:Key="NumericCell" TargetType="TextBlock">
+      <Setter Property="TextAlignment" Value="Right"/>
+      <Setter Property="Padding" Value="0,0,10,0"/>
+    </Style>
+  </Window.Resources>
+  <DockPanel Margin="18">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock x:Name="Summary" Foreground="{StaticResource MutedInk}" TextWrapping="Wrap"/>
+      <TextBlock Text="Quantités à préparer par réactif (sans volume mort)" Margin="0,10,0,4" FontWeight="SemiBold"/>
+      <ItemsControl x:Name="ReagentTotals">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal" Margin="0,1,14,2">
+              <Border Width="11" Height="11" CornerRadius="2" Background="{Binding Swatch}" Margin="0,0,5,0"/>
+              <TextBlock Text="{Binding Label}" FontWeight="SemiBold" Margin="0,0,6,0" MaxWidth="160" TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}"/>
+              <TextBlock Text="{Binding Quantity}"/>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+      <Button DockPanel.Dock="Left" Content="Exporter en CSV…" Click="ExportClick" Style="{StaticResource ActionButton}"/>
+      <Button DockPanel.Dock="Right" Content="Fermer" IsDefault="True" IsCancel="True"
+              HorizontalAlignment="Right" Style="{StaticResource PrimaryButton}"/>
+    </DockPanel>
+    <DataGrid x:Name="WellTable" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+              SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+              HorizontalGridLinesBrush="{StaticResource Line}" Background="{StaticResource Surface}"
+              BorderBrush="{StaticResource Line}" RowHeight="28" Margin="0,12,0,0"
+              MouseDoubleClick="WellDoubleClick">
+      <DataGrid.RowStyle>
+        <Style TargetType="DataGridRow">
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding Over}" Value="True">
+              <Setter Property="Foreground" Value="{StaticResource Danger}"/>
+              <Setter Property="Background" Value="{StaticResource DangerSoft}"/>
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </DataGrid.RowStyle>
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Puits" Binding="{Binding Id}" SortMemberPath="Index" Width="65" FontWeight="SemiBold"/>
+        <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=0.0, ConverterCulture=fr-FR}"
+                            SortMemberPath="Total" Width="80" ElementStyle="{StaticResource NumericCell}" FontWeight="SemiBold"/>
+        <DataGridTextColumn Header="Statut" SortMemberPath="Status" Binding="{Binding Status}" Width="122"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

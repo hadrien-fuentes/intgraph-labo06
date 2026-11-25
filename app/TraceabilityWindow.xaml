@@ -1,0 +1,48 @@
+<Window x:Class="PlateEditor.TraceabilityWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Traçabilité du plan" Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" FontSize="13"
+        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Padding="16,9" Background="{StaticResource Surface}"
+            BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+      <DockPanel>
+        <StackPanel x:Name="EditActions" DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button x:Name="ValidateButton" Content="Valider" IsDefault="True" Style="{StaticResource PrimaryButton}"/>
+          <Button Content="Annuler" IsCancel="True" Margin="8,0,0,0" Style="{StaticResource ActionButton}"/>
+        </StackPanel>
+        <Button x:Name="CloseButton" DockPanel.Dock="Right" Content="Fermer" HorizontalAlignment="Right"
+                Visibility="Collapsed" Style="{StaticResource PrimaryButton}"/>
+        <StackPanel x:Name="EditTools" Orientation="Horizontal">
+          <Button x:Name="AddButton" Content="+ Nouveau champ" Style="{StaticResource ActionButton}"/>
+          <Button x:Name="DefaultsButton" Content="Par défaut ▾" Margin="8,0,0,0" Style="{StaticResource ActionButton}"
+                  ToolTip="Noms de champs proposés dans chaque nouveau plan"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="18,13">
+        <TextBlock x:Name="Introduction" Foreground="{StaticResource MutedInk}" TextWrapping="Wrap"/>
+        <TextBox x:Name="Preview" Visibility="Collapsed" Height="220" Margin="0,10,0,0"
+                 IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" VerticalScrollBarVisibility="Auto"/>
+        <StackPanel x:Name="Editor">
+          <Border x:Name="InfoBox" Background="{StaticResource AccentSoft}" CornerRadius="6" Padding="9" Margin="0,8,0,0" Visibility="Collapsed">
+            <TextBlock x:Name="Notice" Foreground="{StaticResource Accent}" TextWrapping="Wrap"/>
+          </Border>
+          <Grid Margin="0,10,0,2">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="Champ" Style="{StaticResource Eyebrow}"/>
+            <TextBlock Grid.Column="1" Text="Valeur" Style="{StaticResource Eyebrow}"/>
+          </Grid>
+          <StackPanel x:Name="Fields"/>
+          <TextBlock x:Name="Empty" Text="Aucun champ. Ajoutez-en un ou chargez les champs par défaut."
+                     Foreground="{StaticResource MutedInk}" TextWrapping="Wrap" Margin="0,3,0,5"/>
+          <TextBlock x:Name="SuggestionLabel" Text="Ajouter un champ courant" Foreground="{StaticResource MutedInk}" Margin="0,10,0,4"/>
+          <WrapPanel x:Name="Suggestions"/>
+          <TextBlock x:Name="ErrorText" Foreground="{StaticResource Danger}" TextWrapping="Wrap"/>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

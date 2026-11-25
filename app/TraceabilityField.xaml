@@ -1,0 +1,15 @@
+<UserControl x:Class="PlateEditor.TraceabilityField"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PlateEditor" Margin="0,2">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <TextBox x:Name="FieldName" MaxLength="{x:Static local:PlatePlan.NameMaxLength}" FontWeight="SemiBold"
+             Margin="0,0,6,0" ToolTip="Nom du champ" AutomationProperties.Name="Nom du champ"/>
+    <TextBox Grid.Column="1" x:Name="FieldValue" ToolTip="Valeur facultative" AutomationProperties.Name="Valeur du champ"/>
+    <Button Grid.Column="2" x:Name="RemoveButton" Content="×" MinWidth="0" Padding="8,2" Margin="6,0,0,0"
+            ToolTip="Retirer ce champ du plan" AutomationProperties.Name="Retirer ce champ" Style="{StaticResource ActionButton}"/>
+  </Grid>
+</UserControl>

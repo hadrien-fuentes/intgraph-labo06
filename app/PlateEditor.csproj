@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Version>4.0.0</Version>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup><Compile Remove="Verification/**/*.cs" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="PipetorDefaults.xml" LogicalName="PlateEditor.PipetorDefaults.xml" />
+  </ItemGroup>
+</Project>

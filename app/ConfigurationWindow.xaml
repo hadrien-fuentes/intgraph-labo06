@@ -1,0 +1,30 @@
+<Window x:Class="PlateEditor.ConfigurationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PlateEditor"
+        Title="Configuration des réactifs" Width="920" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" FontSize="13"
+        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Padding="16,9" Background="{StaticResource Surface}"
+            BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button x:Name="ValidateButton" Content="Valider" IsDefault="True" Style="{StaticResource PrimaryButton}"/>
+          <Button Content="Annuler" IsCancel="True" Margin="8,0,0,0" Style="{StaticResource ActionButton}"/>
+        </StackPanel>
+        <Button x:Name="DefaultsButton" Content="Par défaut ▾" HorizontalAlignment="Left"
+                ToolTip="Réactifs proposés pour les nouveaux plans sur cette machine" Style="{StaticResource ActionButton}"/>
+      </DockPanel>
+    </Border>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="16,12">
+        <Border x:Name="InfoBox" Background="{StaticResource AccentSoft}" CornerRadius="6" Padding="9" Margin="0,0,0,8" Visibility="Collapsed">
+          <TextBlock x:Name="Notice" Foreground="{StaticResource Accent}" TextWrapping="Wrap"/>
+        </Border>
+        <UniformGrid x:Name="Cards"/>
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource Danger}" TextWrapping="Wrap"/>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

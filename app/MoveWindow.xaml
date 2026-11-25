@@ -1,0 +1,17 @@
+<Window x:Class="PlateEditor.MoveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Déplacer la zone" Width="420" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}" FontSize="13">
+  <StackPanel Margin="20">
+    <TextBlock x:Name="DescriptionText" TextWrapping="Wrap"/>
+    <Label Content="Identifiant du nouveau coin supérieur gauche" Target="{Binding ElementName=Destination}" Margin="0,10,0,0" Padding="0,0,0,4"/>
+    <TextBox x:Name="Destination" Width="120" HorizontalAlignment="Left"/>
+    <TextBlock x:Name="ErrorText" Foreground="{StaticResource Danger}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+      <Button Content="Déplacer" Click="MoveClick" IsDefault="True" Style="{StaticResource PrimaryButton}"/>
+      <Button Content="Annuler" IsCancel="True" Margin="8,0,0,0" Style="{StaticResource ActionButton}"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

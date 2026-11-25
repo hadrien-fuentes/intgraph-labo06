@@ -1,0 +1,15 @@
+<Window x:Class="PlateEditor.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="À propos" SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}" FontSize="13">
+  <StackPanel Margin="24" Width="310">
+    <TextBlock Text="NexLab" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
+    <TextBlock Text="Plan de criblage" FontSize="24" FontWeight="SemiBold"/>
+    <TextBlock x:Name="VersionText" Margin="0,10,0,0"/>
+    <TextBlock Text="Hadrien Fuentes"/>
+    <Button Content="Fermer" IsCancel="True" IsDefault="True" Click="CloseClick"
+            HorizontalAlignment="Right" Margin="0,18,0,0" Style="{StaticResource PrimaryButton}"/>
+  </StackPanel>
+</Window>

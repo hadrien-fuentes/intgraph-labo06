@@ -1,0 +1,13 @@
+<Window x:Class="PlateEditor.PrintWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Aperçu avant impression" Width="980" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="14">
+      <Button Content="Imprimer…" Click="PrintClick" IsDefault="True" Style="{StaticResource PrimaryButton}"/>
+      <Button Content="Fermer" IsCancel="True" Margin="8,0,0,0" Style="{StaticResource ActionButton}"/>
+    </StackPanel>
+    <FlowDocumentReader x:Name="Reader" ViewingMode="Page" IsFindEnabled="False" IsTwoPageViewEnabled="False"/>
+  </DockPanel>
+</Window>

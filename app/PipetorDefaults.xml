@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Pipetor>
+  <Support format="24" name="Plaque 24 puits" geometry="rectangle" capacity="2000"
+           rows="A B C D" columns="1 2 3 4 5 6"/>
+  <Support format="48" name="Plaque 48 puits" geometry="rectangle" capacity="1000"
+           rows="A B C D E F" columns="1 2 3 4 5 6 7 8"/>
+  <Support format="96" name="Plaque 96 puits" geometry="rectangle" capacity="200"
+           rows="A B C D E F G H" columns="1 2 3 4 5 6 7 8 9 10 11 12"/>
+  <Support format="384" name="Plaque 384 puits" geometry="rectangle" capacity="50"
+           rows="A B C D E F G H I J K L M N O P" columns="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24"/>
+  <Support format="H100" name="Nid d’abeilles 100 puits" geometry="honeycomb" capacity="400">
+    <Row offset="0">1 2 3 4 5 6 7 8 9 10</Row>
+    <Row offset="0.5">11 12 13 14 15 16 17 18 19 20</Row>
+    <Row offset="0">21 22 23 24 25 26 27 28 29 30</Row>
+    <Row offset="0.5">31 32 33 34 35 36 37 38 39 40</Row>
+    <Row offset="0">41 42 43 44 45 46 47 48 49 50</Row>
+    <Row offset="0.5">51 52 53 54 55 56 57 58 59 60</Row>
+    <Row offset="0">61 62 63 64 65 66 67 68 69 70</Row>
+    <Row offset="0.5">71 72 73 74 75 76 77 78 79 80</Row>
+    <Row offset="0">81 82 83 84 85 86 87 88 89 90</Row>
+    <Row offset="0.5">91 92 93 94 95 96 97 98 99 100</Row>
+  </Support>
+  <Support format="R72" name="Rotor 72 positions" geometry="rotor" capacity="100"
+           startAngle="0" direction="clockwise">
+    <Positions>
+      1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+      25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+      49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72
+    </Positions>
+  </Support>
+  <Machine id="pipetor-3" name="PIPETOR 3">
+    <Row>1</Row>
+    <Row>2</Row>
+    <Row>3</Row>
+  </Machine>
+  <Machine id="legacy-6" name="PIPETOR 6">
+    <Row>1 4</Row>
+    <Row>2 5</Row>
+    <Row>3 6</Row>
+  </Machine>
+  <Machine id="pipetor-9" name="PIPETOR 9">
+    <Row>1 4 7</Row>
+    <Row>2 5 8</Row>
+    <Row>3 6 9</Row>
+  </Machine>
+</Pipetor>
