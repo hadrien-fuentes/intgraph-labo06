@@ -50,6 +50,23 @@ Un plan historique muni d’une `MachineConfig` sans ces deux attributs s’ouvr
 - Le récapitulatif et la fiche imprimée donnent le volume total de chaque réactif à préparer.
 - Configuration des réactifs : renommer garde les volumes ; le bouton ⇄ échange deux emplacements sans toucher aux volumes ; la corbeille libère un emplacement (avertissement avec le nombre de puits concernés et possibilité de renoncer).
 
+## Mode Vim
+
+Activer **Affichage → Mode Vim**. L’en-tête indique le mode et le repère du curseur. Les raccourcis agissent quand la plaque reçoit le clavier.
+
+| Touches | Action |
+| --- | --- |
+| `h` `j` `k` `l` | Gauche, bas, haut, droite sur les plaques rectangulaires. Sur le nid d’abeilles et le rotor, `h` et `k` reculent dans l’ordre des positions, `j` et `l` avancent. |
+| `gg` / `G` | Première ou dernière position. |
+| `i` | Ouvrir la saisie des volumes. Entrée applique et avance sur une position individuelle. Échap abandonne la saisie et revient à la plaque. |
+| `v` | Entrer en mode Sélection. Sur une grille, déplacer le curseur pour étendre le rectangle. Sur le nid d’abeilles et le rotor, déplacer le curseur puis appuyer sur Espace pour ajouter ou retirer une position. Échap revient à Normal. |
+| `y` / `p` | Copier la sélection ou coller. En mode Normal, `p` colle à partir du curseur. En mode Sélection, il colle sur les cibles sélectionnées. |
+| `u` / Ctrl+Y | Annuler ou rétablir. Ctrl+R ouvre le récapitulatif. |
+| `:goto P24` / `:goto 57` | Rejoindre un repère du support actif. |
+| `:w` / `:q` / `:wq` | Enregistrer, fermer, ou enregistrer puis fermer. |
+
+Taper `:` pour ouvrir la commande. Entrée l’exécute et Échap la ferme. Les raccourcis habituels restent disponibles dans la saisie et dans les fenêtres de dialogue.
+
 ## Vérification
 
 ```powershell

@@ -37,6 +37,8 @@
       <MenuItem Header="_Affichage">
         <MenuItem x:Name="SectorsMenu" Header="Vue en _secteurs (volumes)" Click="SectorsMenuClick" InputGestureText="Ctrl+1"/>
         <MenuItem x:Name="MixedMenu" Header="Vue en couleur _mélangée" Click="MixedMenuClick" InputGestureText="Ctrl+2"/>
+        <Separator/>
+        <MenuItem x:Name="VimMenu" Header="Mode _Vim" IsCheckable="True" Click="VimModeClick"/>
       </MenuItem>
       <MenuItem Header="_Outils">
         <MenuItem Header="_Configurer les réactifs…" Click="ConfigClick"/>
@@ -88,8 +90,13 @@
                              ToolTip="Couleur approximative du mélange (Ctrl+2)"/>
               </StackPanel>
             </Border>
-            <TextBlock x:Name="PlateTitle" Grid.Column="1" FontSize="17" FontWeight="SemiBold"
-                       Margin="8,0" VerticalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <StackPanel Grid.Column="1" Margin="8,0" VerticalAlignment="Center">
+              <TextBlock x:Name="PlateTitle" FontSize="17" FontWeight="SemiBold"
+                         TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+              <TextBlock x:Name="VimStatus" Visibility="Collapsed" FontSize="11" FontWeight="SemiBold"
+                         Foreground="{StaticResource Accent}" TextAlignment="Center" TextTrimming="CharacterEllipsis"
+                         AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
               <StackPanel.Resources>
                 <Style TargetType="Button" BasedOn="{StaticResource ActionButton}">
@@ -130,6 +137,14 @@
                        FontSize="12" VerticalAlignment="Center" TextAlignment="Right" TextTrimming="CharacterEllipsis"
                        AutomationProperties.LiveSetting="Polite" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
           </Grid>
+          <Border x:Name="VimCommandBar" DockPanel.Dock="Bottom" Visibility="Collapsed"
+                  Background="{StaticResource AccentSoft}" Padding="6,4" Margin="0,5,0,0" CornerRadius="6">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Left" Text=":" Margin="3,0,6,0" VerticalAlignment="Center" FontWeight="Bold"/>
+              <TextBox x:Name="VimCommandBox" FontFamily="Consolas" PreviewKeyDown="VimCommandKeyDown"
+                       LostKeyboardFocus="VimCommandLostFocus" AutomationProperties.Name="Commande Vim"/>
+            </DockPanel>
+          </Border>
           <Grid x:Name="ViewportFrame" SizeChanged="ViewportSizeChanged">
             <ScrollViewer x:Name="PlateViewport" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled"
                           HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"

@@ -13,6 +13,27 @@ Check("Coordonnées de la plaque", () =>
         Reject(() => plan.Index(invalid));
 });
 
+Check("Déplacement clavier sur les différents supports", () =>
+{
+    var catalog = ProfileCatalog.Bundled;
+    var plate = catalog.FindSupport("384");
+    int p24 = plate.Index("P24");
+    Equal(plate.Index("O24"), PlateOperations.StepPosition(plate, p24, -1, 0));
+    Equal(plate.Index("P23"), PlateOperations.StepPosition(plate, p24, 0, -1));
+    Equal(p24, PlateOperations.StepPosition(plate, p24, 1, 0));
+    Equal(p24, PlateOperations.StepPosition(plate, p24, 0, 1));
+    Equal(0, PlateOperations.StepPosition(plate, 0, -1, 0));
+    Equal(plate.Index("B1"), PlateOperations.StepPosition(plate, 0, 1, 0));
+    Equal(plate.Index("A2"), PlateOperations.StepPosition(plate, 0, 0, 1));
+
+    var honeycomb = catalog.FindSupport("H100");
+    Equal(honeycomb.Index("11"), PlateOperations.StepPosition(honeycomb, honeycomb.Index("10"), 0, 1));
+    var rotor = catalog.FindSupport("R72");
+    Equal(rotor.Index("2"), PlateOperations.StepPosition(rotor, 0, 0, 1));
+    Equal(0, PlateOperations.StepPosition(rotor, 0, 0, -1));
+    Equal(rotor.Index("72"), PlateOperations.StepPosition(rotor, rotor.Index("72"), 1, 0));
+});
+
 Check("Saisie et capacité", () =>
 {
     var plan = NewPlan();

@@ -40,6 +40,13 @@ public partial class MainWindow : Window
         InitializeComponent();
         feedbackTimer.Tick += (_, _) => Notify("");
         Closed += (_, _) => feedbackTimer.Stop();
+        VolumeRows.IsKeyboardFocusWithinChanged += (_, _) => UpdateVimStatus();
+        PlateHost.IsKeyboardFocusWithinChanged += (_, _) =>
+        {
+            if (PlateHost.IsKeyboardFocusWithin || !vimPendingG) return;
+            vimPendingG = false;
+            UpdateVimStatus();
+        };
         var configChanges = new List<string>();
         try
         {
@@ -151,10 +158,15 @@ public partial class MainWindow : Window
         else if (modifiers.HasFlag(ModifierKeys.Control))
         {
             var indices = selected.Contains(index) && selected.Count > 1 ? selected.Where(i => i != index) : selected.Append(index).Distinct();
-            if (SelectRange(indices)) anchor = index;
+            if (SelectRange(indices))
+            {
+                anchor = index;
+                ResetVimSelectionAt(index);
+            }
             return;
         }
         else if (!SelectRange([index])) return;
+        ResetVimSelectionAt(index);
 
         if (!plan.Support.IsRectangle) return;
         dragStart = anchor;
@@ -167,8 +179,10 @@ public partial class MainWindow : Window
         var point = e.GetPosition(PlateGrid);
         int col = Math.Clamp((int)(point.X * plan.Support.Columns / PlateGrid.ActualWidth), 0, plan.Support.Columns - 1);
         int row = Math.Clamp((int)(point.Y * plan.Support.Rows / PlateGrid.ActualHeight), 0, plan.Support.Rows - 1);
-        if (!SelectRectangle(start, row * plan.Support.Columns + col))
+        int destination = row * plan.Support.Columns + col;
+        if (!SelectRectangle(start, destination))
             ((WellVisual)sender).ReleaseMouseCapture();
+        else if (VimEnabled) SetVimCursor(destination);
     }
 
     private void WellMouseUp(object sender, MouseButtonEventArgs e)
@@ -247,8 +261,8 @@ public partial class MainWindow : Window
 
     private void SelectHeader(IEnumerable<int> indices)
     {
-        if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control)) SelectRange(selected.Union(indices));
-        else SelectRange(indices);
+        if (SelectRange(Keyboard.Modifiers.HasFlag(ModifierKeys.Control) ? selected.Union(indices) : indices))
+            ResetVimSelectionAt(selected.Min());
     }
     private bool SelectRange(IEnumerable<int> indices)
     {
@@ -256,7 +270,11 @@ public partial class MainWindow : Window
         if (list.Count == 0 || (!selected.SetEquals(list) && !ConfirmDraft())) return false;
         if (selected.SetEquals(list)) return true;
         selected.Clear(); foreach (int i in list) selected.Add(i);
-        if (list.Count == 1) anchor = list[0];
+        if (list.Count == 1)
+        {
+            anchor = list[0];
+            if (!VimSelecting) vimCursor = anchor;
+        }
         Refresh();
         return true;
     }
@@ -271,27 +289,43 @@ public partial class MainWindow : Window
     {
         base.OnPreviewKeyDown(e);
         if (e.Handled || !PlateHost.IsKeyboardFocusWithin) return;
+        if (VimEnabled && HandleVimPlateKey(e.Key))
+        {
+            e.Handled = true;
+            return;
+        }
         int dr = e.Key switch { Key.Up => -1, Key.Down => 1, _ => 0 }, dc = e.Key switch { Key.Left => -1, Key.Right => 1, _ => 0 };
         if (dr != 0 || dc != 0)
         {
             // Move the selection before the scroll viewer handles the arrows.
             e.Handled = true;
-            if (!plan.Support.IsRectangle)
+            bool extend = plan.Support.IsRectangle && Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
+            if (VimEnabled)
             {
-                int next = Math.Clamp(anchor + dr + dc, 0, plan.WellCount - 1);
-                if (SelectRange([next])) RevealWell(next);
-                return;
+                vimPendingG = false;
+                if (VimSelecting || !extend)
+                {
+                    StepVim(dr, dc);
+                    UpdateVimStatus();
+                    return;
+                }
             }
             // Arrow keys move like in Excel; Shift extends the rectangle from the anchor.
-            int cursor = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? SelectionCorner() : anchor;
-            int row = Math.Clamp(cursor / plan.Support.Columns + dr, 0, plan.Support.Rows - 1), col = Math.Clamp(cursor % plan.Support.Columns + dc, 0, plan.Support.Columns - 1);
-            int nextCell = row * plan.Support.Columns + col;
-            bool changed = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift)
-                ? SelectRectangle(anchor, nextCell)
-                : SelectRange([nextCell]);
-            if (changed) RevealWell(nextCell);
+            int cursor = extend ? SelectionCorner() : anchor;
+            int nextCell = PlateOperations.StepPosition(plan.Support, cursor, dr, dc);
+            if (extend ? SelectRectangle(anchor, nextCell) : SelectRange([nextCell]))
+            {
+                if (VimEnabled) SetVimCursor(nextCell);
+                RevealWell(nextCell);
+            }
         }
-        else if (e.Key is Key.Enter or Key.F2) { FocusEditor(); e.Handled = true; }
+        else if (e.Key is Key.Enter or Key.F2)
+        {
+            vimPendingG = false;
+            FocusEditor();
+            UpdateVimStatus();
+            e.Handled = true;
+        }
     }
     /// <summary>Corner of the selection opposite to the anchor.</summary>
     private int SelectionCorner()
@@ -328,12 +362,14 @@ public partial class MainWindow : Window
         UndoButton.IsEnabled = UndoMenu.IsEnabled = history.CanUndo;
         RedoButton.IsEnabled = RedoMenu.IsEnabled = history.CanRedo;
         PasteButton.IsEnabled = PasteMenu.IsEnabled = clipboard is not null;
+        UpdateVimStatus();
     }
 
     private void RefreshWell(WellVisual well, bool mixed)
     {
         well.Plan = plan;
         well.Selected = selected.Contains(well.Index);
+        well.VimCursor = VimEnabled && well.Index == vimCursor;
         well.Mixed = mixed;
         well.Label = plan.Support.IsRectangle ? null : plan.Id(well.Index);
         well.ToolTip = WellTooltip(well.Index);
@@ -516,10 +552,16 @@ public partial class MainWindow : Window
     protected override void OnPreviewTextInput(TextCompositionEventArgs e)
     {
         base.OnPreviewTextInput(e);
-        if (e.Handled || !PlateHost.IsKeyboardFocusWithin || !IsActive || volumeFields.Count == 0) return;
-        if (e.Text.Length != 1 || !(char.IsDigit(e.Text[0]) || e.Text[0] is ',' or '.')) return;
+        if (e.Handled || !PlateHost.IsKeyboardFocusWithin || !IsActive || e.Text.Length != 1) return;
+        if (VimEnabled && HandleVimText(e.Text[0]))
+        {
+            e.Handled = true;
+            return;
+        }
+        if (volumeFields.Count == 0 || !(char.IsDigit(e.Text[0]) || e.Text[0] is ',' or '.')) return;
         var box = FindVolumeBox(0);
         if (box is null) return;
+        EndVimSelection(keepSelection: true);
         box.Focus();
         box.Text = e.Text; box.CaretIndex = box.Text.Length;
         e.Handled = true;
@@ -527,6 +569,7 @@ public partial class MainWindow : Window
 
     private void FocusEditor()
     {
+        EndVimSelection(keepSelection: true);
         if (volumeFields.Count == 0) { if (plan.Reagents.Any()) return; ConfigClick(this, new()); return; }
         FindVolumeBox(0)?.Focus();
     }
@@ -601,6 +644,10 @@ public partial class MainWindow : Window
     private void ResetDocument()
     {
         history.Clear(); clipboard = null; version++; anchor = 0; Notify("");
+        vimCursor = 0;
+        vimSelectionOrigin = null;
+        vimPendingG = false;
+        HideVimCommand();
         selected.Clear(); selected.Add(0); SetZoom(FitPercent); BuildPlate(); Refresh(); PlateHost.Focus();
     }
 
@@ -610,7 +657,11 @@ public partial class MainWindow : Window
     private void EditClick(object sender, RoutedEventArgs e) => FocusEditor();
     private void SelectAllClick(object sender, RoutedEventArgs e)
     {
-        if (plan.Support.IsRectangle && SelectRange(Enumerable.Range(0, plan.WellCount))) PlateHost.Focus();
+        if (plan.Support.IsRectangle && SelectRange(Enumerable.Range(0, plan.WellCount)))
+        {
+            ResetVimSelectionAt(anchor);
+            PlateHost.Focus();
+        }
     }
     private void ViewChanged(object sender, RoutedEventArgs e) { if (visuals.Length > 0) Refresh(); }
     private void SectorsMenuClick(object sender, RoutedEventArgs e) => SectorsRadio.IsChecked = true;
@@ -691,15 +742,15 @@ public partial class MainWindow : Window
         try { Storage.SavePlan(plan, path); plan.Path = path; plan.Dirty = false; Refresh(); Notify("Plan enregistré."); return true; }
         catch (Exception ex) { Dialogs.Error($"L’enregistrement a échoué. Le fichier existant n’a pas été modifié.\n\n{ex.Message}"); return false; }
     }
-    private void SaveRequested(bool asNew)
+    private bool SaveRequested(bool asNew)
     {
         if (HasDraft)
         {
             Dialogs.Info("Saisie en attente", "Appliquez ou abandonnez les volumes saisis avant d’enregistrer le plan.");
             FocusEditor();
-            return;
+            return false;
         }
-        Save(asNew);
+        return Save(asNew);
     }
 
     private void SaveClick(object sender, RoutedEventArgs e) => SaveRequested(false);
@@ -737,13 +788,15 @@ public partial class MainWindow : Window
         var sources = Enumerable.Range(row, rows).SelectMany(r => Enumerable.Range(col, cols).Select(c => r * plan.Support.Columns + c)).ToArray();
         return new PlateClip(sources.Select(i => new Dictionary<string, decimal>(plan.Wells[i], StringComparer.OrdinalIgnoreCase)).ToArray(), rows, cols, sources, cut);
     }
-    private void Copy(bool cut)
+    private bool Copy(bool cut)
     {
         var clip = Capture(cut);
-        if (clip is null) return;
+        if (clip is null) return false;
         clipboard = clip; Refresh();
         string destination = clip.Wells.Length == 1 ? "les positions de destination" : "le coin supérieur gauche de la destination";
-        Notify($"{Describe(clip.Sources)} {(cut ? "coupé" : "copié")}. Sélectionnez {destination} puis Ctrl+V.");
+        string pasteKey = VimEnabled ? "p ou Ctrl+V" : "Ctrl+V";
+        Notify($"{Describe(clip.Sources)} {(cut ? "coupé" : "copié")}. Sélectionnez {destination} puis {pasteKey}.");
+        return true;
     }
 
     private bool PasteClip(PlateClip clip, IReadOnlyCollection<int> anchors, Action<string> report)
@@ -764,14 +817,16 @@ public partial class MainWindow : Window
             foreach (var item in targets) plan.SetComposition([item.Key], item.Value);
             if (clip.Cut) foreach (int source in clip.Sources.Except(targets.Keys)) plan.Wells[source].Clear();
         });
-        if (done) SelectRange(targets.Keys);
+        if (done && SelectRange(targets.Keys)) ResetVimSelectionAt(targets.Keys.First());
         return done;
     }
-    private void Paste()
+    private void Paste() => PasteAt(selected.ToArray());
+
+    private void PasteAt(IReadOnlyCollection<int> destinations)
     {
         if (clipboard is null) { Notify("Rien à coller : copiez ou coupez d’abord une zone."); return; }
         var clip = clipboard;
-        if (PasteClip(clip, selected.ToList(), Dialogs.Error))
+        if (PasteClip(clip, destinations, Dialogs.Error))
         {
             if (clip.Cut) clipboard = null;
             Refresh(); Notify(clip.Cut ? "Zone déplacée." : "Zone collée.");
@@ -827,6 +882,6 @@ public partial class MainWindow : Window
             "Clic pour sélectionner une position. Ctrl+clic ajoute ou retire une position. Les flèches déplacent la sélection.\n\n" +
             "Taper un chiffre, Entrée, F2 ou un double-clic ouvre la saisie. Tab ou ↑ / ↓ change de réactif. Entrée applique et passe à la position suivante. Maj+Entrée applique sur place. Échap abandonne.\n\n" +
             "Ctrl+C copie une position et Ctrl+V la colle sur chaque position sélectionnée. Suppr vide la sélection. Ctrl+Z et Ctrl+Y annulent et rétablissent.\n\n" +
-            geometry + "\n\nCtrl+N : nouveau  •  Ctrl+O : ouvrir  •  Ctrl+S : enregistrer  •  Ctrl+Maj+S : enregistrer sous");
+            geometry + "\n\nCtrl+N : nouveau  •  Ctrl+O : ouvrir  •  Ctrl+S : enregistrer  •  Ctrl+Maj+S : enregistrer sous" + VimHelp);
     }
 }

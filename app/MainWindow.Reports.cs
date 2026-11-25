@@ -24,6 +24,7 @@ public partial class MainWindow
             Dialogs.Solid(t.Reagent.FileColor))).ToList();
         if (RecapWindow.Show(this, reagents, rows, totals, () => CsvClick(this, new()), index => SelectRange([index])))
         {
+            ResetVimSelectionAt(anchor);
             PlateHost.Focus();
             RevealWell(anchor);
         }

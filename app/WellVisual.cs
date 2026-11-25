@@ -11,6 +11,7 @@ public sealed class WellVisual : FrameworkElement
     public string? Label { get; set; }
     public int Index { get; set; }
     public bool Selected { get; set; }
+    public bool VimCursor { get; set; }
     public bool Mixed { get; set; }
 
     protected override void OnMouseEnter(MouseEventArgs e) { base.OnMouseEnter(e); InvalidateVisual(); }
@@ -68,6 +69,12 @@ public sealed class WellVisual : FrameworkElement
             dc.PushOpacity(0.43);
             dc.DrawEllipse(null, new Pen(accent, 2), center, radius + 2, radius + 2);
             dc.Pop();
+        }
+        if (VimCursor)
+        {
+            var pen = new Pen(Dialogs.Brush("Ink"), 1.5) { DashStyle = DashStyles.Dash };
+            double side = 2 * radius + 4;
+            dc.DrawRoundedRectangle(null, pen, new Rect(center.X - side / 2, center.Y - side / 2, side, side), 3, 3);
         }
         if (over)
         {

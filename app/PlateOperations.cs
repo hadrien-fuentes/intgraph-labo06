@@ -2,6 +2,16 @@ namespace PlateEditor;
 
 public static class PlateOperations
 {
+    internal static int StepPosition(SupportProfile support, int index, int rowDelta, int columnDelta)
+    {
+        if (!support.IsRectangle)
+            return Math.Clamp(index + rowDelta + columnDelta, 0, support.Positions.Count - 1);
+
+        int row = Math.Clamp(index / support.Columns + rowDelta, 0, support.Rows - 1);
+        int column = Math.Clamp(index % support.Columns + columnDelta, 0, support.Columns - 1);
+        return row * support.Columns + column;
+    }
+
     public static Dictionary<string, decimal>[] Gradient(PlatePlan plan) => Gradient(plan, GradientZone.Entire(plan.Support));
 
     /// <summary>Gradient over a rectangular zone from its top-left, top-right and bottom-left wells (requirements 30.10.120 and 30.10.125). Wells outside the zone are unchanged.</summary>

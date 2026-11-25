@@ -25,3 +25,11 @@ Essais à exécuter à 1920 × 1080 avec une mise à l’échelle de 125 %. La c
 10. Vérifier la boîte « À propos », l’ouverture et la fermeture des dialogues au clavier et la traçabilité. Chronométrer les scénarios de la V4 et faire ouvrir les fichiers de référence par l’application de pilotage.
 
 Les règles du dégradé suivent les exigences 30.10.125 et 30.10.135. Un seul puits sélectionné propose toute la plaque. Quand le calcul produit un dépassement, l’opérateur peut ajuster les volumes ou annuler.
+
+
+### Mode Vim
+
+1. Activer le mode dans Affichage. Sur la 384, tester les quatre déplacements, les limites, `gg`, `G` et `:goto P24` en vue ajustée puis zoomée.
+2. Sélectionner un rectangle avec `v`, le copier avec `y`, se déplacer et coller avec `p`. Vérifier l’annulation, le rétablissement, la confirmation avant écrasement et le retour au mode Normal.
+3. Sur H100 et R72, construire une sélection disjointe avec Espace. Vérifier que déplacer le curseur seul conserve la sélection, puis appliquer une composition commune.
+4. Ouvrir la saisie avec `i`. Vérifier la saisie de volumes, Entrée et Échap. Exécuter `:w`, `:q` et `:wq`, y compris une annulation de l’enregistrement. Désactiver le mode et vérifier les raccourcis habituels.
