@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlateExperiment format="48">
+  <MachineConfig model="6">
+    <Reagent position="1">
+      <Name>test</Name>
+      <Description></Description>
+      <Color>#FF205EE4</Color>
+    </Reagent>
+    <Reagent position="4">
+      <Name>test2</Name>
+      <Description></Description>
+      <Color>#FF8E44AD</Color>
+    </Reagent>
+  </MachineConfig>
+  <ContextualData>
+    <Entry key="Opérateur"></Entry>
+    <Entry key="Projet"></Entry>
+    <Entry key="Remarque"></Entry>
+  </ContextualData>
+  <Well>
+    <Id>A1</Id>
+    <Volume reagent="test" value="44.0" />
+  </Well>
+  <Well>
+    <Id>A2</Id>
+    <Volume reagent="test" value="22.0" />
+    <Volume reagent="test2" value="100.0" />
+  </Well>
+  <Well>
+    <Id>A3</Id>
+    <Volume reagent="test" value="44.0" />
+  </Well>
+  <Well>
+    <Id>A4</Id>
+    <Volume reagent="test" value="22.0" />
+    <Volume reagent="test2" value="100.0" />
+  </Well>
+  <Well>
+    <Id>A5</Id>
+    <Volume reagent="test2" value="200.0" />
+  </Well>
+  <Well>
+    <Id>A6</Id>
+    <Volume reagent="test2" value="200.0" />
+  </Well>
+  <Well>
+    <Id>B1</Id>
+    <Volume reagent="test" value="517.0" />
+  </Well>
+  <Well>
+    <Id>B2</Id>
+    <Volume reagent="test" value="495.0" />
+    <Volume reagent="test2" value="100.0" />
+  </Well>
+  <Well>
+    <Id>B3</Id>
+    <Volume reagent="test" value="517.0" />
+  </Well>
+  <Well>
+    <Id>B4</Id>
+    <Volume reagent="test" value="495.0" />
+    <Volume reagent="test2" value="100.0" />
+  </Well>
+  <Well>
+    <Id>B5</Id>
+    <Volume reagent="test" value="473.0" />
+    <Volume reagent="test2" value="200.0" />
+  </Well>
+  <Well>
+    <Id>B6</Id>
+    <Volume reagent="test" value="473.0" />
+    <Volume reagent="test2" value="200.0" />
+  </Well>
+  <Well>
+    <Id>C1</Id>
+    <Volume reagent="test" value="990.0" />
+  </Well>
+  <Well>
+    <Id>C2</Id>
+    <Volume reagent="test" value="906.4" />
+    <Volume reagent="test2" value="93.6" />
+  </Well>
+  <Well>
+    <Id>C3</Id>
+    <Volume reagent="test" value="990.0" />
+  </Well>
+  <Well>
+    <Id>C4</Id>
+    <Volume reagent="test" value="906.4" />
+    <Volume reagent="test2" value="93.6" />
+  </Well>
+  <Well>
+    <Id>C5</Id>
+    <Volume reagent="test" value="825.5" />
+    <Volume reagent="test2" value="174.5" />
+  </Well>
+  <Well>
+    <Id>C6</Id>
+    <Volume reagent="test" value="825.5" />
+    <Volume reagent="test2" value="174.5" />
+  </Well>
+</PlateExperiment>
