@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\NexLab.ico</ApplicationIcon>
     <Version>4.0.0</Version>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <Nullable>enable</Nullable>
@@ -11,5 +12,9 @@
   <ItemGroup><Compile Remove="Verification/**/*.cs" /></ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="PipetorDefaults.xml" LogicalName="PlateEditor.PipetorDefaults.xml" />
+    <Resource Include="..\doc\NexLab - Logos\NexLab_logo_principal.png" Link="Assets\NexLab_logo_principal.png" />
+    <Resource Include="..\doc\NexLab - Logos\NexLab_logo_negatif.png" Link="Assets\NexLab_logo_negatif.png" />
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <None Update="Assets\Fonts\LICENSE.txt" TargetPath="Inter-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 </Project>

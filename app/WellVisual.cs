@@ -53,9 +53,11 @@ public sealed class WellVisual : FrameworkElement
         if (Label is { } label)
         {
             var ink = Dialogs.Brush("Ink");
+            var font = (FontFamily)FindResource("BodyFont");
             double fontSize = Math.Min(17, Math.Max(6, size * 0.4));
             var glyphs = new FormattedText(label, System.Globalization.CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
-                new Typeface("Segoe UI"), fontSize, ink, VisualTreeHelper.GetDpi(this).PixelsPerDip)
+                new Typeface(font, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal),
+                fontSize, ink, VisualTreeHelper.GetDpi(this).PixelsPerDip)
                 { MaxTextWidth = Math.Max(4, radius * 1.8), MaxLineCount = 1, Trimming = TextTrimming.CharacterEllipsis };
             dc.DrawRoundedRectangle(surface, null, new Rect(center.X - glyphs.Width / 2 - 0.5,
                 center.Y - glyphs.Height / 2, glyphs.Width + 1, glyphs.Height), 2, 2);
@@ -74,8 +76,9 @@ public sealed class WellVisual : FrameworkElement
             double badge = Math.Max(5, radius * 0.3);
             var badgeCenter = new Point(center.X + radius * 0.62, center.Y + radius * 0.62);
             dc.DrawEllipse(overflowBrush, null, badgeCenter, badge, badge);
+            var font = (FontFamily)FindResource("BodyFont");
             var text = new FormattedText("!", System.Globalization.CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
-                new Typeface(new FontFamily("Segoe UI Symbol, Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal), badge * 1.35,
+                new Typeface(font, FontStyles.Normal, FontWeights.Bold, FontStretches.Normal), badge * 1.35,
                 surface, VisualTreeHelper.GetDpi(this).PixelsPerDip);
             dc.DrawText(text, new Point(badgeCenter.X - text.Width / 2, badgeCenter.Y - text.Height / 2));
         }

@@ -4,7 +4,7 @@
         ResizeMode="NoResize" SizeToContent="WidthAndHeight" MinWidth="380"
         ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
         Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}"
-        FontFamily="Segoe UI" FontSize="13">
+        FontFamily="{StaticResource BodyFont}" FontSize="13">
   <DockPanel Margin="20">
     <ItemsControl x:Name="Actions" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,15,0,0">
       <ItemsControl.ItemsPanel>

@@ -3,10 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="À propos" SizeToContent="WidthAndHeight" ResizeMode="NoResize"
         ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}" FontSize="13">
+        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}"
+        FontFamily="{StaticResource BodyFont}" FontSize="13">
   <StackPanel Margin="24" Width="310">
-    <TextBlock Text="NexLab" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
-    <TextBlock Text="Plan de criblage" FontSize="24" FontWeight="SemiBold"/>
+    <Border Background="{StaticResource Ink}" Padding="16,12" CornerRadius="8" Margin="0,0,0,14">
+      <Image Source="{StaticResource NexLabLogoOnDark}" Width="150" HorizontalAlignment="Left"
+             AutomationProperties.Name="NexLab"/>
+    </Border>
+    <TextBlock Text="Plan de criblage" FontFamily="{StaticResource DisplayFont}" FontSize="24" FontWeight="SemiBold"/>
     <TextBlock x:Name="VersionText" Margin="0,10,0,0"/>
     <TextBlock Text="Hadrien Fuentes"/>
     <Button Content="Fermer" IsCancel="True" IsDefault="True" Click="CloseClick"

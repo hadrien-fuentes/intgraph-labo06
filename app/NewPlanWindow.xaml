@@ -4,7 +4,8 @@
         xmlns:local="clr-namespace:PlateEditor"
         Title="Nouveau plan" Width="560" SizeToContent="Height" ResizeMode="NoResize"
         ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}" FontSize="13">
+        Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}"
+        FontFamily="{StaticResource BodyFont}" FontSize="13">
   <Window.Resources>
     <Style x:Key="ProfileOption" TargetType="ListBoxItem">
       <Setter Property="Margin" Value="3"/>
@@ -21,7 +22,7 @@
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Tile" Property="Background" Value="{StaticResource ToolHover}"/>
+                <Setter TargetName="Tile" Property="Background" Value="{StaticResource AppBackground}"/>
               </Trigger>
               <Trigger Property="IsSelected" Value="True">
                 <Setter TargetName="Tile" Property="Background" Value="{StaticResource AccentSoft}"/>

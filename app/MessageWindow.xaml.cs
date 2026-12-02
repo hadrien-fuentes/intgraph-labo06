@@ -20,7 +20,7 @@ public partial class MessageWindow : Window
         var (glyph, brush) = tone switch
         {
             Tone.Info => ("", "Accent"),
-            Tone.Warning => ("", "Warning"),
+            Tone.Warning => ("", "Danger"),
             Tone.Error => ("", "Danger"),
             _ => ("", "Accent")
         };

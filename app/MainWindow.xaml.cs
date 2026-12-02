@@ -385,7 +385,7 @@ public partial class MainWindow : Window
         string state = selected.Count == 1 ? plan.Status(first) : over > 0 ? "Dépassement" : filled > 0 ? "Rempli" : "Vide";
         StateChipText.Text = state == "Dépassement" ? "! Dépassement" : state == "Rempli" ? "Rempli" : "Vide";
         StateChip.Background = Dialogs.Brush(state == "Dépassement" ? "DangerSoft" : state == "Rempli" ? "AccentSoft" : "AppBackground");
-        StateChipText.Foreground = Dialogs.Brush(state == "Dépassement" ? "Danger" : state == "Rempli" ? "Accent" : "MutedInk");
+        StateChipText.Foreground = Dialogs.Brush(state == "Dépassement" ? "DangerInk" : state == "Rempli" ? "Ink" : "MutedInk");
 
         string key = $"{version}|{string.Join(",", selected.Order())}";
         if (key != editorKey) { editorKey = key; BuildEditor(); }
@@ -554,7 +554,7 @@ public partial class MainWindow : Window
         catch (InvalidDataException ex) { ShowEditorError(ex.Message + " Aucun puits n’a été modifié."); }
     }
 
-    private sealed record Beaker(int Position, string Name, string Quantity, Brush Swatch, string Tooltip);
+    private sealed record Beaker(int Position, string Name, string Quantity, Brush Swatch, string Tooltip, bool Occupied = false);
 
     private void RefreshReagents()
     {
@@ -568,7 +568,7 @@ public partial class MainWindow : Window
             var (wells, total) = totals[position];
             string quantity = $"{PlatePlan.Show(total)} µL · {wells} puits";
             return new Beaker(position, reagent.Name, quantity, Dialogs.Solid(reagent.FileColor),
-                $"{reagent.Label}\nÀ préparer : {quantity} (sans volume mort)");
+                $"{reagent.Label}\nÀ préparer : {quantity} (sans volume mort)", Occupied: true);
         }).ToList();
     }
 

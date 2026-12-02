@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:PlateEditor"
         Title="Configuration des réactifs" Width="920" SizeToContent="Height" ResizeMode="NoResize"
-        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" FontSize="13"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" FontFamily="{StaticResource BodyFont}"
+        FontSize="13" Typography.NumeralAlignment="Tabular"
         Background="{StaticResource AppBackground}" Foreground="{StaticResource Ink}">
   <DockPanel>
     <Border DockPanel.Dock="Bottom" Padding="16,9" Background="{StaticResource Surface}"
@@ -20,10 +21,10 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="16,12">
         <Border x:Name="InfoBox" Background="{StaticResource AccentSoft}" CornerRadius="6" Padding="9" Margin="0,0,0,8" Visibility="Collapsed">
-          <TextBlock x:Name="Notice" Foreground="{StaticResource Accent}" TextWrapping="Wrap"/>
+          <TextBlock x:Name="Notice" TextWrapping="Wrap"/>
         </Border>
         <UniformGrid x:Name="Cards"/>
-        <TextBlock x:Name="ErrorText" Foreground="{StaticResource Danger}" TextWrapping="Wrap"/>
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerInk}" TextWrapping="Wrap"/>
       </StackPanel>
     </ScrollViewer>
   </DockPanel>

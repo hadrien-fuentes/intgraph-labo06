@@ -52,10 +52,32 @@ public partial class MainWindow
 
     private FlowDocument BuildSheet(bool mixed)
     {
-        var doc = new FlowDocument { PageWidth = 794, PageHeight = 1123, PagePadding = new Thickness(48), ColumnWidth = 2000, FontFamily = new FontFamily("Segoe UI"), FontSize = 11.5, Foreground = Dialogs.Brush("Ink"), Background = Dialogs.Brush("Surface") };
+        var doc = new FlowDocument
+        {
+            PageWidth = 794, PageHeight = 1123, PagePadding = new Thickness(48), ColumnWidth = 2000,
+            FontFamily = (FontFamily)FindResource("BodyFont"), FontSize = 11.5,
+            Foreground = Dialogs.Brush("Ink"), Background = Dialogs.Brush("Surface")
+        };
+        Typography.SetNumeralAlignment(doc, FontNumeralAlignment.Tabular);
         var filled = FilledWells();
         int over = plan.OverflowWells().Count;
-        doc.Blocks.Add(new Paragraph(new Run($"Plan de criblage — {FileName}")) { FontSize = 20, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0) });
+        doc.Blocks.Add(new BlockUIContainer(new Border
+        {
+            BorderBrush = Dialogs.Brush("Accent"),
+            BorderThickness = new Thickness(0, 0, 0, 96.0 / 25.4),
+            Padding = new Thickness(0, 0, 0, 8),
+            Child = new Image
+            {
+                Source = (ImageSource)FindResource("NexLabLogo"),
+                Width = 152,
+                HorizontalAlignment = HorizontalAlignment.Left
+            }
+        }) { Margin = new Thickness(0, 0, 0, 12) });
+        doc.Blocks.Add(new Paragraph(new Run($"Plan de criblage — {FileName}"))
+        {
+            FontFamily = (FontFamily)FindResource("DisplayFont"), FontSize = 20,
+            FontWeight = FontWeights.SemiBold, Margin = new Thickness(0)
+        });
         doc.Blocks.Add(new Paragraph(new Run($"Imprimé le {DateTime.Now:dd.MM.yyyy à HH:mm} · {filled.Count} puits remplis · {over} en dépassement · capacité {plan.CapacityLabel} par puits")) { Foreground = Dialogs.Brush("MutedInk"), Margin = new Thickness(0, 2, 0, 10) });
 
         doc.Blocks.Add(Heading($"{plan.Support.Name} · {plan.Machine.Name}"));
@@ -95,8 +117,24 @@ public partial class MainWindow
             span.Inlines.Add(new Run($"      À préparer : {PlatePlan.Show(total)} µL pour {wells} puits") { FontWeight = FontWeights.SemiBold });
             return span;
         }
-        foreach (var row in plan.Machine.Layout.Chunk(layoutColumns))
-            config.RowGroups[0].Rows.Add(SheetRow(false, row.Select(Slot).ToArray()));
+        foreach (var positions in plan.Machine.Layout.Chunk(layoutColumns))
+        {
+            var row = SheetRow(false, positions.Select(Slot).ToArray());
+            for (int column = 0; column < positions.Length; column++)
+            {
+                int position = positions[column];
+                if (position == 0) continue;
+                var cell = row.Cells[column];
+                if (plan.Slots[position - 1] is null)
+                    cell.Background = Dialogs.Brush("AppBackground");
+                else
+                {
+                    cell.BorderBrush = Dialogs.Brush("Accent");
+                    cell.BorderThickness = new Thickness(2, 0, 0, 0);
+                }
+            }
+            config.RowGroups[0].Rows.Add(row);
+        }
         doc.Blocks.Add(config);
         doc.Blocks.Add(new Paragraph(new Run("Quantités : volumes exacts déposés sur la plaque, sans volume mort ni marge de préparation.")) { Foreground = Dialogs.Brush("MutedInk"), FontSize = 10, Margin = new Thickness(0, 4, 0, 0) });
 
@@ -145,7 +183,7 @@ public partial class MainWindow
     }
 
     private static Paragraph Heading(string text) => new(new Run(text)) { FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 16, 0, 6) };
-    private static Run ColorRun(string color) => new("■■") { Foreground = Dialogs.Solid(color), FontSize = 14 };
+    private static Run ColorRun(string color) => new("■") { Foreground = Dialogs.Solid(color), FontSize = 14 };
     private static Table SheetTable(params double[] widths)
     {
         var table = new Table { CellSpacing = 0, BorderBrush = Dialogs.Brush("Line"), BorderThickness = new Thickness(0, 0, 0, 1) };
@@ -155,7 +193,7 @@ public partial class MainWindow
     }
     private static TableRow SheetRow(bool header, params object[] cells)
     {
-        var row = new TableRow { Background = header ? Dialogs.Brush("SegmentTrack") : Dialogs.Brush("Surface") };
+        var row = new TableRow { Background = header ? Dialogs.Brush("AccentSoft") : Dialogs.Brush("Surface") };
         foreach (var content in cells)
         {
             var paragraph = content is Inline inline ? new Paragraph(inline) : new Paragraph(new Run((string)content));

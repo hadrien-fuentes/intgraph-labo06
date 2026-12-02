@@ -48,7 +48,7 @@ public partial class GradientWindow : Window
             i == zone.TopLeft ? "Départ" : i == zone.TopRight ? "Fin de ligne" : "Fin de colonne",
             plan.Total(i) == 0 ? "Vide" : string.Join(" · ", plan.Deposits(i)
                 .Select(d => $"{d.Reagent.Name} {PlatePlan.Show(d.Volume)} µL")))).ToList();
-        SummaryBox.Background = Dialogs.Brush(!hasReference ? "WarningSoft" : over ? "DangerSoft" : "AccentSoft");
+        SummaryBox.Background = Dialogs.Brush(over ? "DangerSoft" : "AccentSoft");
         Summary.Text = !hasReference ? "Saisissez les volumes des puits de référence avant de lancer le dégradé."
             : over ? $"{plan.OverflowMessage(overflowing.Count)}. L’ajustement proportionnel ramènera ces puits à {plan.CapacityLabel}."
             : "Aucun dépassement.";
